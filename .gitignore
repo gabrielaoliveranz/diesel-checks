@@ -1,0 +1,7 @@
+diesel_checks.db*
+__pycache__/
+*.pyc
+.env
+CLAUDE.md
+.vscode/
+Thumbs.db

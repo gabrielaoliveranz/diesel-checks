@@ -1,0 +1,37 @@
+month_key,year,quarter,month_label,phase,in_comparison,method_note
+2024-01-01,2024,Q1,Jan-24,Before shock,No,
+2024-02-01,2024,Q1,Feb-24,Before shock,No,
+2024-03-01,2024,Q1,Mar-24,Before shock,No,
+2024-04-01,2024,Q2,Apr-24,Before shock,No,
+2024-05-01,2024,Q2,May-24,Before shock,No,
+2024-06-01,2024,Q2,Jun-24,Before shock,No,
+2024-07-01,2024,Q3,Jul-24,Before shock,No,
+2024-08-01,2024,Q3,Aug-24,Before shock,No,
+2024-09-01,2024,Q3,Sept-24,Before shock,No,
+2024-10-01,2024,Q4,Oct-24,Before shock,No,
+2024-11-01,2024,Q4,Nov-24,Before shock,No,
+2024-12-01,2024,Q4,Dec-24,Before shock,No,
+2025-01-01,2025,Q1,Jan-25,Before shock,No,
+2025-02-01,2025,Q1,Feb-25,Before shock,No,
+2025-03-01,2025,Q1,Mar-25,Before shock,Yes,
+2025-04-01,2025,Q2,Apr-25,Before shock,Yes,
+2025-05-01,2025,Q2,May-25,Before shock,Yes,
+2025-06-01,2025,Q2,Jun-25,Before shock,Yes,
+2025-07-01,2025,Q3,Jul-25,Before shock,Yes,
+2025-08-01,2025,Q3,Aug-25,Before shock,Yes,
+2025-09-01,2025,Q3,Sept-25,Before shock,Yes,
+2025-10-01,2025,Q4,Oct-25,Before shock,Yes,
+2025-11-01,2025,Q4,Nov-25,Before shock,No,
+2025-12-01,2025,Q4,Dec-25,Before shock,No,
+2026-01-01,2026,Q1,Jan-26,Before shock,No,
+2026-02-01,2026,Q1,Feb-26,Before shock,No,
+2026-03-01,2026,Q1,Mar-26,Shock period,Yes,Fuel market adjustment applied
+2026-04-01,2026,Q2,Apr-26,Shock period,Yes,Fuel market adjustment applied
+2026-05-01,2026,Q2,May-26,Shock period,Yes,Fuel market adjustment applied
+2026-06-01,2026,Q2,Jun-26,Shock period,Yes,Fuel market adjustment applied
+2026-07-01,2026,Q3,Jul-26,Shock period,Yes,Fuel market adjustment applied
+2026-08-01,2026,Q3,Aug-26,Shock period,Yes,Fuel market adjustment applied
+2026-09-01,2026,Q3,Sept-26,Shock period,Yes,Fuel market adjustment applied
+2026-10-01,2026,Q4,Oct-26,Shock period,Yes,Fuel market adjustment applied
+2026-11-01,2026,Q4,Nov-26,Shock period,No,Fuel market adjustment applied
+2026-12-01,2026,Q4,Dec-26,Shock period,No,Fuel market adjustment applied
