@@ -14,7 +14,7 @@ complete_sites AS (
 )
 SELECT w.year,
        COUNT(DISTINCT t.site_reference)                          AS sites,
-       ROUND(AVG(t.avg_daily_heavy), 0)                          AS avg_heavy_vehicles_per_day,
+       ROUND(SUM(t.heavy_total) / SUM(t.days_with_data), 0)      AS heavy_vehicles_per_day,   -- weighted: total / days, not an average of averages
        ROUND((SELECT AVG(d.retail_price_cl)
               FROM fact_diesel_month d JOIN window w2 ON w2.month_key = d.month_key
               WHERE w2.year = w.year), 1)                        AS avg_diesel_c_per_litre

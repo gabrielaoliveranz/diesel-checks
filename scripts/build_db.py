@@ -11,7 +11,7 @@ for table in ["dim_month", "dim_site", "dim_port", "fact_traffic_month", "fact_d
         r = csv.reader(f); cols = next(r)
         db.executemany(f"INSERT INTO {table} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", r)
 db.commit()
-for sql in sorted((root / "sql").glob("0[1-5]_*.sql")):
+for sql in sorted((root / "sql").glob("0[1-6]_*.sql")):
     print(f"\n== {sql.name}")
     for stmt in [s for s in sql.read_text().split(";") if s.strip()]:
         cur = db.execute(stmt)

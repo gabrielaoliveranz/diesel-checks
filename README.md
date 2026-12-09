@@ -19,11 +19,11 @@ It shows three habits that employers look for:
 | Folder | What it holds |
 |---|---|
 | `data/` | The tables of the model as CSV files, plus the weekly diesel prices |
-| `sql/` | The schema (`00`), four checks (`01` to `04`) and one analysis query (`05`) |
+| `sql/` | The schema (`00`), four checks (`01` to `04`), one analysis query (`05`) and sanity checks (`06`) |
 | `model/` | `erd.png`, the diagram of the star schema |
 | `charts/` | Four charts, each titled with its message |
 | `scripts/` | Python that rebuilds the data, the database, the diagram and the charts |
-| `docs/` | The data model explained, the decision log and the data sources |
+| `docs/` | The data model explained, a data dictionary, the decision log and the data sources |
 
 ## The model in one picture
 
@@ -49,6 +49,7 @@ This builds `diesel_checks.db`, loads the CSV files and runs every check. To red
 | Missing months inside a site's record | `sql/02_missing.sql` | 22 gaps across the sites. Reported, not filled in |
 | Impossible values | `sql/03_impossible.sql` | 0 rows |
 | Orphan keys and join safety | `sql/04_model_checks.sql` | 0 orphans. Row count 565 before and after the join |
+| Sanity checks: mean against median, what a count counts, dates in range, fair ranking | `sql/06_sanity_checks.sql` | Median 897 against mean 1,157 heavy vehicles per day: a few very busy sites pull the average up. 565 rows, 17 sites, 35 months |
 
 ## One answer from the model
 
@@ -56,8 +57,8 @@ Like for like (the 9 Bay of Plenty count sites with data in every month, January
 
 | Year | Sites | Heavy vehicles per day | Diesel, NZ cents per litre |
 |---|---|---|---|
-| 2025 | 9 | 1,254 | 188.9 |
-| 2026 | 9 | 1,231 | 273.3 |
+| 2025 | 9 | 1,250 | 188.9 |
+| 2026 | 9 | 1,226 | 273.3 |
 
 Diesel was about 45% dearer, and heavy traffic at these sites was about 2% lower. Counts are a sample of sites, so this says something about these sites, not all of New Zealand.
 

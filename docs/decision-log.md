@@ -14,3 +14,4 @@ Every choice that changes a number is written down here, with the reason.
 | 8 | Trade: five seaports only (Tauranga, Auckland, Napier, Wellington, Lyttelton) | Enough to compare, small enough to read |
 | 9 | Site codes stored as text | They are labels. Numbers lose leading zeros and invite meaningless sums |
 | 10 | Charts: one message per chart, direct labels, a colour-blind safe pair (navy and orange) | Readers should not need a legend or a decoder |
+| 11 | Per-day figures are total vehicles divided by total days, not an average of monthly averages | Months have different numbers of days. Averaging averages gives a short month the same weight as a full one |
