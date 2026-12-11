@@ -23,7 +23,7 @@ It shows three habits that employers look for:
 | `model/` | `erd.png`, the diagram of the star schema |
 | `charts/` | Four charts, each titled with its message |
 | `scripts/` | Python that rebuilds the data, the database, the diagram and the charts |
-| `docs/` | The data model explained, a data dictionary, the decision log and the data sources |
+| `docs/` | The methodology, the data model explained, a data dictionary, the decision log and the data sources |
 
 ## The model in one picture
 
