@@ -24,6 +24,12 @@ Bay Freight Ltd asked five questions. Short answers, with where to check each on
 4. **Do diesel prices and heavy traffic move together?** Not at these sites. Diesel rose about 45% between 2025 and 2026 while heavy traffic was about 2% lower (see "One answer from the model" below and `charts/03_diesel_vs_traffic_index.png`). This compares two series. It does not show what caused either one.
 5. **How have imports through the Port of Tauranga changed?** Import value from January to July was about NZ$6.6 billion in 2026 against NZ$5.6 billion in 2025, about 16% higher. This is value, not volume, and it is not adjusted for price changes. See `charts/04_tauranga_imports.png`.
 
+**What I would do next**
+
+- **Act now:** ask for a fuel-price clause in the delivery contracts, tied to the published weekly diesel price, because diesel moved far more than heavy traffic.
+- **Collect first:** add Bay Freight's own litres and invoices. Public prices show the market, not the company's own costs.
+- **Check later:** the last months of fuel data are provisional, so run the numbers again when they are final.
+
 ## What is inside
 
 | Folder | What it holds |
