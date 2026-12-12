@@ -6,13 +6,23 @@ Small SQL checks and a star-schema model that catch duplicate, missing and impos
 
 ## What this is
 
-A practice project from the Data Guide course. It is a small, checked slice of the bigger case study [diesel-freight-nz](https://github.com/gabrielaoliveranz/diesel-freight-nz) (a work in progress). Everything runs on your laptop with Python and SQLite.
+A practice project from the Data Guide course, written for a made-up client: Bay Freight Ltd, a family trucking company in Tauranga that wants to understand its diesel costs before renegotiating delivery contracts. The client and the letter are invented. The data is real and public. It is a small, checked slice of the bigger case study [diesel-freight-nz](https://github.com/gabrielaoliveranz/diesel-freight-nz) (a work in progress). Everything runs on your laptop with Python and SQLite.
 
 It shows three habits that employers look for:
 
 1. **Check the data before you trust it** (duplicates, gaps, impossible values).
 2. **Model it so joins cannot lie** (a star schema with keys and clear relationships).
 3. **Chart one message at a time**, with the chart type chosen for the question.
+
+## What the client asked
+
+Bay Freight Ltd asked five questions. Short answers, with where to check each one:
+
+1. **Can we trust the numbers?** Mostly yes. After merging one duplicate site-month, the checks found 0 duplicates, 0 impossible values and 0 orphan keys, and 22 gaps (missing months inside a site's record), which are reported and not filled in. Two cautions: the last months of the fuel and trade data are provisional, and the NZTA licence is still being confirmed. See `sql/01_duplicates.sql` to `sql/04_model_checks.sql` and `docs/decision-log.md`.
+2. **How has the price of diesel moved over time?** From January 2024 to February 2026 it stayed between 179.5 and 217.0 NZ cents per litre. In March 2026 it jumped to 261.2 and peaked at 365.9 in April 2026, 77% above January 2024. The November 2026 figure (311.0) is provisional. See `charts/01_diesel_price_trend.png`.
+3. **Which state highway sites carry the most heavy vehicles?** Site 200166, with about 2,978 heavy vehicles per day (December 2025 to November 2026, count sites with 9 or more months of data). Next are 2900034 (about 2,325) and 2900019 (about 2,108). See `charts/02_sites_ranked.png`.
+4. **Do diesel prices and heavy traffic move together?** Not at these sites. Diesel rose about 45% between 2025 and 2026 while heavy traffic was about 2% lower (see "One answer from the model" below and `charts/03_diesel_vs_traffic_index.png`). This compares two series. It does not show what caused either one.
+5. **How have imports through the Port of Tauranga changed?** Import value from January to July was about NZ$6.6 billion in 2026 against NZ$5.6 billion in 2025, about 16% higher. This is value, not volume, and it is not adjusted for price changes. See `charts/04_tauranga_imports.png`.
 
 ## What is inside
 
