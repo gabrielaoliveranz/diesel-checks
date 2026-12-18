@@ -16,7 +16,7 @@ It shows three habits that employers look for:
 
 ## What the client asked
 
-Bay Freight Ltd asked five questions. Short answers, with where to check each one:
+Bay Freight Ltd asked six questions. Short answers, with where to check each one:
 
 1. **Can we trust the data?** Mostly yes. After merging one duplicate site-month, the checks found 0 duplicates, 0 impossible values and 0 orphan keys, and 22 gaps (missing months inside a site's record), which are reported and not filled in. Two cautions: the last months of the fuel and trade data are provisional, and the NZTA licence is still being confirmed. See `sql/01_duplicates.sql` to `sql/04_model_checks.sql` and `docs/decision-log.md`.
 2. **How has the price of diesel moved, month by month, from January 2024?** From January 2024 to February 2026 it stayed between 179.5 and 217.0 NZ cents per litre. In March 2026 it jumped to 261.2 and peaked at 365.9 in April 2026, 77% above January 2024. The November 2026 figure (311.0) is provisional. See `charts/01_diesel_price_trend.png`.
@@ -24,11 +24,11 @@ Bay Freight Ltd asked five questions. Short answers, with where to check each on
 4. **Do diesel prices and heavy traffic move together?** Not at these sites. Diesel rose about 45% between 2025 and 2026 while heavy traffic was about 2% lower (see "One answer from the model" below and `charts/03_diesel_vs_traffic_index.png`). Month by month, diesel jumps from March 2026 while heavy traffic at the same sites stays close to its January 2024 level. Heavy vehicles per day are total vehicles divided by total days with data. This compares two series. It does not show what caused either one.
 5. **How have imports through the Port of Tauranga changed (same months, NZ dollars)?** Import value from January to July was about NZ$6.6 billion in 2026 against NZ$5.6 billion in 2025, about 16% higher. This is value, not volume, and it is not adjusted for price changes. See `charts/04_tauranga_imports.png`.
 
-**What I would do next**
+6. **What would you do next?** Ask for a fuel-price clause, collect Bay Freight's own data and check again later:
 
-- **Act now:** ask for a fuel-price clause in the delivery contracts, tied to the published weekly diesel price, because diesel moved far more than heavy traffic.
-- **Collect first:** add Bay Freight's own litres and invoices. Public prices show the market, not the company's own costs.
-- **Check later:** the last months of fuel data are provisional, so run the numbers again when they are final.
+   - **Act now:** ask for a fuel-price clause in the delivery contracts, tied to the published weekly diesel price, because diesel moved far more than heavy traffic.
+   - **Collect first:** add Bay Freight's own litres and invoices. Public prices show the market, not the company's own costs.
+   - **Check later:** the last months of fuel data are provisional, so run the numbers again when they are final.
 
 ## What is inside
 
