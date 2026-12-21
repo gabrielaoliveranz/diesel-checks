@@ -15,7 +15,7 @@ Heavy traffic at Bay of Plenty count sites: did it change between 2025 and 2026,
 | 3. Fix the grain | One row per site per month. A site-month that appeared twice was merged, not kept twice | Decision 3 |
 | 4. Match the time scale | Diesel is weekly and traffic is monthly, so the weekly prices were averaged to one row per month | Decisions 5 and 6 |
 | 5. Build the model | A star schema: dimensions say who, when and where, facts hold the numbers | [data-model.md](data-model.md), `model/erd.png` |
-| 6. Check before trusting | Duplicates, gaps, impossible values, orphan keys, and sanity checks | `sql/01` to `sql/04`, `sql/06` |
+| 6. Check before trusting | Duplicates, gaps, impossible values, orphan keys, sanity checks, what one row is, extremes and values far from the rest | `sql/01` to `sql/04`, `sql/06` to `sql/09`, decisions 12 to 14 |
 | 7. Answer the question | A like-for-like comparison: only sites with data in every month, January to October, in both years | `sql/05_analysis.sql`, decision 7 |
 | 8. Chart it | One message per chart, direct labels, a colour-blind safe pair of colours | `charts/`, decision 10 |
 
@@ -25,6 +25,8 @@ Heavy traffic at Bay of Plenty count sites: did it change between 2025 and 2026,
 - 22 missing site-months. They were listed and left empty, not filled in (decision 4).
 - No orphan keys. The row count was 565 before and after the join.
 - The median is 897 heavy vehicles per day and the mean is 1,157, so a few very busy sites pull the average up.
+- One row is one site in one month (565 rows, 565 combinations). In the daily NZTA file some readings repeat, so no total is quoted from it (decision 14).
+- 26 site-months, all from site 00200166, are far from the rest. They were kept because they are real (decision 12).
 
 ## The answer, and how far to trust it
 

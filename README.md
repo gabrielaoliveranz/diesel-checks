@@ -35,7 +35,7 @@ Bay Freight Ltd asked six questions. Short answers, with where to check each one
 | Folder | What it holds |
 |---|---|
 | `data/` | The tables of the model as CSV files, plus the weekly diesel prices |
-| `sql/` | The schema (`00`), four checks (`01` to `04`), one analysis query (`05`) and sanity checks (`06`) |
+| `sql/` | The schema (`00`), four checks (`01` to `04`), one analysis query (`05`), sanity checks (`06`) and three checks of what the numbers look like (`07` to `09`) |
 | `model/` | `erd.png`, the diagram of the star schema |
 | `charts/` | Four charts, each titled with its message |
 | `scripts/` | Python that rebuilds the data, the database, the diagram and the charts |
@@ -66,6 +66,9 @@ This builds `diesel_checks.db`, loads the CSV files and runs every check. To red
 | Impossible values | `sql/03_impossible.sql` | 0 rows |
 | Orphan keys and join safety | `sql/04_model_checks.sql` | 0 orphans. Row count 565 before and after the join |
 | Sanity checks: mean against median, what a count counts, dates in range, fair ranking | `sql/06_sanity_checks.sql` | Median 897 against mean 1,157 heavy vehicles per day: a few very busy sites pull the average up. 565 rows, 17 sites, 35 months |
+| What one row is | `sql/07_one_row.sql` | 565 rows and 565 site-month combinations: one row per site per month. In the daily NZTA file some readings repeat, see decision 14 |
+| Extreme values | `sql/08_extremes.sql` | The 5 largest values are all site 00200166 (3,323 to 3,635 heavy vehicles per day). The 5 smallest are all site 03600014 (158 to 186) |
+| Values far from the rest | `sql/09_far_values.sql` | 26 site-months above 2,814 heavy vehicles per day, all from site 00200166. Kept, see decision 12. No zero months |
 
 ## One answer from the model
 
