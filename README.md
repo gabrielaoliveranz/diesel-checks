@@ -20,7 +20,7 @@ Bay Freight Ltd asked six questions. Short answers, with where to check each one
 
 1. **Can we trust the data?** Mostly yes. After merging one duplicate site-month, the checks found 0 duplicates, 0 impossible values and 0 orphan keys, and 22 gaps (missing months inside a site's record), which are reported and not filled in. Two cautions: the last months of the fuel and trade data are provisional, and traffic counts show change at count sites, not total traffic. See `sql/01_duplicates.sql` to `sql/04_model_checks.sql` and `docs/decisions.md`.
 2. **How has the price of diesel moved, month by month, from January 2024?** From January 2024 to February 2026 it stayed between 179.5 and 217.0 NZ cents per litre. In March 2026 it jumped to 261.2 and peaked at 365.9 in April 2026, 77% above January 2024. The November 2026 figure (311.0) is provisional. See `charts/01_diesel_price_trend.png`.
-3. **Which Bay of Plenty state highway sites carry the most heavy vehicles per day?** Site 200166, with about 2,978 heavy vehicles per day (December 2025 to November 2026, count sites with 9 or more months of data). Next are 2900034 (about 2,325) and 2900019 (about 2,108). See `charts/02_sites_ranked.png`.
+3. **Which Bay of Plenty state highway sites carry the most heavy vehicles per day?** Site 00200166, with about 2,978 heavy vehicles per day (December 2025 to November 2026, count sites with 9 or more months of data). Next are 02900034 (about 2,325) and 02900019 (about 2,108). See `charts/02_sites_ranked.png`.
 4. **Do diesel prices and heavy traffic move together?** Not at these sites. Diesel rose about 45% between 2025 and 2026 while heavy traffic was about 2% lower (see "One answer from the model" below and `charts/03_diesel_vs_traffic_index.png`). Month by month, diesel jumps from March 2026 while heavy traffic at the same sites stays close to its January 2024 level. Heavy vehicles per day are total vehicles divided by total days with data. This compares two series. It does not show what caused either one.
 5. **How have imports through the Port of Tauranga changed (same months, NZ dollars)?** Import value from January to July was about NZ$6.6 billion in 2026 against NZ$5.6 billion in 2025, about 16% higher. This is value, not volume, and it is not adjusted for price changes. See `charts/04_tauranga_imports.png`.
 
@@ -61,7 +61,7 @@ This builds `diesel_checks.db`, loads the CSV files and runs every check. To red
 
 | Check | File | Result on this data |
 |---|---|---|
-| Duplicate site-months | `sql/01_duplicates.sql` | 0 rows. One duplicate in the cleaned source (site 200132, June 2025, split over two rows) was merged first, see decision 3 in the decisions log |
+| Duplicate site-months | `sql/01_duplicates.sql` | 0 rows. One duplicate in the cleaned source (site 00200132, June 2025, split over two rows) was merged first, see decision 3 in the decisions log |
 | Missing months inside a site's record | `sql/02_missing.sql` | 22 gaps across the sites. Reported, not filled in |
 | Impossible values | `sql/03_impossible.sql` | 0 rows |
 | Orphan keys and join safety | `sql/04_model_checks.sql` | 0 orphans. Row count 565 before and after the join |

@@ -15,7 +15,7 @@ t["month_key"] = iso(t.month)
 n = t.groupby("site").month_key.nunique()
 keep = n[n >= 20].index                      # sites with a long, steady record
 t = t[t.site.isin(keep)]
-t["site_reference"] = t.site.astype(str)
+t["site_reference"] = t.site.astype(str).str.zfill(8)   # NZTA codes have 8 characters, e.g. 00200166
 dim_site = (t[["site_reference", "region"]].drop_duplicates().sort_values("site_reference"))
 # The cleaned file can split one site-month over two rows (e.g. a site count under two
 # descriptions). Grain is one row per site per month, so add the parts together.

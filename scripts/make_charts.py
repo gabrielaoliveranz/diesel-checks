@@ -9,7 +9,7 @@ dd = pd.read_csv("data/fact_diesel_month.csv", parse_dates=["month_key"])
 tr = pd.read_csv("data/fact_traffic_month.csv", dtype={"site_reference": str}, parse_dates=["month_key"])
 tp = pd.read_csv("data/fact_trade_port_month.csv", parse_dates=["month_key"])
 pt = pd.read_csv("data/dim_port.csv")
-SRC = "Sources: MBIE weekly fuel prices (CC BY 4.0), NZTA TMS traffic counts, Stats NZ overseas merchandise trade (CC BY 4.0). Shortened for learning."
+SRC = "Sources: MBIE weekly fuel prices, NZTA TMS traffic counts, Stats NZ overseas merchandise trade (all CC BY 4.0). Shortened for learning."
 def frame(ax, title, sub, ylab=None, dates=True):
     if dates: ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %y")); ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 4, 7, 10)))
     ax.set_title(title, loc="left", fontsize=15, weight="bold", color=INK, pad=26)

@@ -18,7 +18,7 @@ One row per column. The unit is part of the meaning, so it is written down.
 
 | Column | Meaning | Unit |
 |---|---|---|
-| site_reference | NZTA code of the count site. The primary key. Stored as text so leading zeros survive | Text |
+| site_reference | NZTA code of the count site, 8 characters (for example 00200166). The primary key. Stored as text so leading zeros survive | Text |
 | region | NZTA region of the site | Text |
 
 ## dim_port (one row per seaport)
