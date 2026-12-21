@@ -1,4 +1,4 @@
-# Decision log
+# Decisions log
 
 Every choice that changes a number is written down here, with the reason.
 

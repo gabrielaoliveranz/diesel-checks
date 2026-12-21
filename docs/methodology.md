@@ -1,6 +1,6 @@
 # Methodology
 
-How the answer in this project was reached, in the order the work was done. Each choice that changes a number is in the [decision log](decision-log.md). The columns are in the [data dictionary](data-dictionary.md).
+How the answer in this project was reached, in the order the work was done. Each choice that changes a number is in the [decisions log](decisions.md). The columns are in the [data dictionary](data-dictionary.md).
 
 ## The question
 
