@@ -1,6 +1,8 @@
 -- Check 6: sanity checks. Run these before you trust or quote a number.
 
 -- 6a. Mean next to median. A big gap means a few very busy sites pull the average up.
+-- The median here takes the middle row, which is exact with an odd number of rows (565).
+-- With an even number of rows, take the mean of the two middle values.
 SELECT ROUND(AVG(avg_daily_heavy), 0) AS mean_per_day,
        (SELECT ROUND(avg_daily_heavy, 0) FROM fact_traffic_month
         ORDER BY avg_daily_heavy
