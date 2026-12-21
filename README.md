@@ -55,7 +55,7 @@ You need Python 3. From the project folder:
 python scripts/build_db.py
 ```
 
-This builds `diesel_checks.db`, loads the CSV files and runs every check. To redraw the diagram and charts you also need `pip install -r requirements.txt`, then `python scripts/make_erd.py` and `python scripts/make_charts.py`. The CSV files in `data/` are already included. To rebuild them from the cleaned files of diesel-freight-nz, run `python scripts/build_data.py path/to/diesel-freight-nz/data/clean`.
+This builds `data/diesel_checks.db` (Git ignores it), loads the CSV files and runs every check. To redraw the diagram and charts you also need `pip install -r requirements.txt`, then `python scripts/make_erd.py` and `python scripts/make_charts.py`. The CSV files in `data/` are already included. To rebuild them from the cleaned files of diesel-freight-nz, run `python scripts/build_data.py path/to/diesel-freight-nz/data/clean`.
 
 ## What the checks found
 

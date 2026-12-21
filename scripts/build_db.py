@@ -1,8 +1,8 @@
-"""Creates diesel_checks.db from sql/00_schema.sql and the CSV files in data/,
+"""Creates data/diesel_checks.db from sql/00_schema.sql and the CSV files in data/,
 then runs every check in sql/ and prints the result. Needs only Python 3."""
 import csv, sqlite3, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-db_path = root / "diesel_checks.db"
+db_path = root / "data" / "diesel_checks.db"
 if db_path.exists(): db_path.unlink()
 db = sqlite3.connect(db_path)
 db.executescript((root / "sql/00_schema.sql").read_text())
