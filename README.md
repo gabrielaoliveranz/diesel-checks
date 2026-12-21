@@ -57,6 +57,8 @@ python scripts/build_db.py
 
 This builds `data/diesel_checks.db` (Git ignores it), loads the CSV files and runs every check. To redraw the diagram and charts you also need `pip install -r requirements.txt`, then `python scripts/make_erd.py` and `python scripts/make_charts.py`. The CSV files in `data/` are already included. To rebuild them from the cleaned files of diesel-freight-nz, run `python scripts/build_data.py path/to/diesel-freight-nz/data/clean`.
 
+Database names: `data/diesel_checks.db` holds only the model in `data/*.csv` (one row per site per month, per month and per port). If you also load the raw daily traffic file into a database, give it another name, for example `data/daily_traffic.db`, so the two are never mixed. Git ignores both.
+
 ## What the checks found
 
 | Check | File | Result on this data |

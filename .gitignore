@@ -1,4 +1,5 @@
 diesel_checks.db*
+daily_traffic.db*
 __pycache__/
 *.pyc
 .env
