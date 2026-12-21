@@ -18,7 +18,7 @@ It shows three habits that employers look for:
 
 Bay Freight Ltd asked six questions. Short answers, with where to check each one:
 
-1. **Can we trust the data?** Mostly yes. After merging one duplicate site-month, the checks found 0 duplicates, 0 impossible values and 0 orphan keys, and 22 gaps (missing months inside a site's record), which are reported and not filled in. Two cautions: the last months of the fuel and trade data are provisional, and the NZTA licence is still being confirmed. See `sql/01_duplicates.sql` to `sql/04_model_checks.sql` and `docs/decisions.md`.
+1. **Can we trust the data?** Mostly yes. After merging one duplicate site-month, the checks found 0 duplicates, 0 impossible values and 0 orphan keys, and 22 gaps (missing months inside a site's record), which are reported and not filled in. Two cautions: the last months of the fuel and trade data are provisional, and traffic counts show change at count sites, not total traffic. See `sql/01_duplicates.sql` to `sql/04_model_checks.sql` and `docs/decisions.md`.
 2. **How has the price of diesel moved, month by month, from January 2024?** From January 2024 to February 2026 it stayed between 179.5 and 217.0 NZ cents per litre. In March 2026 it jumped to 261.2 and peaked at 365.9 in April 2026, 77% above January 2024. The November 2026 figure (311.0) is provisional. See `charts/01_diesel_price_trend.png`.
 3. **Which Bay of Plenty state highway sites carry the most heavy vehicles per day?** Site 200166, with about 2,978 heavy vehicles per day (December 2025 to November 2026, count sites with 9 or more months of data). Next are 2900034 (about 2,325) and 2900019 (about 2,108). See `charts/02_sites_ranked.png`.
 4. **Do diesel prices and heavy traffic move together?** Not at these sites. Diesel rose about 45% between 2025 and 2026 while heavy traffic was about 2% lower (see "One answer from the model" below and `charts/03_diesel_vs_traffic_index.png`). Month by month, diesel jumps from March 2026 while heavy traffic at the same sites stays close to its January 2024 level. Heavy vehicles per day are total vehicles divided by total days with data. This compares two series. It does not show what caused either one.
@@ -82,10 +82,9 @@ Diesel was about 45% dearer, and heavy traffic at these sites was about 2% lower
 
 - Traffic counts show change at count sites. They are not total traffic.
 - The last months of the fuel and trade data are provisional and can be revised (shown hatched in chart 4).
-- The NZTA licence is being confirmed. Do not reuse the traffic data commercially until that is settled. See [docs/data-sources.md](docs/data-sources.md).
 
 ## Licence
 
-Code and documents: MIT, see `LICENSE`. Data keeps its publishers' licences, listed in [docs/data-sources.md](docs/data-sources.md).
+Code and documents: MIT, see `LICENSE`. Data keeps its publishers' licences (Creative Commons Attribution, with the credit and the changes we made) listed in [docs/data-sources.md](docs/data-sources.md).
 
 Built by Gabriela Olivera, [gabrielaolivera.nz](https://gabrielaolivera.nz).

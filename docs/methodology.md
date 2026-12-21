@@ -34,4 +34,3 @@ For the 9 sites with data in every month, diesel was about 45% dearer in 2026 th
 
 - The last months of the fuel and trade data are provisional and can be revised.
 - Traffic counts show change at count sites. They are not total traffic.
-- The NZTA licence is still being confirmed, so the traffic data should not be reused commercially yet.
